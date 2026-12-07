@@ -16,8 +16,6 @@ use SugarCommerce\Geocoding\Distance;
 use SugarCommerce\Geocoding\Maps;
 
 /**
- * Class Location
- *
  * Where an address is, and what the address is, in the same shape whichever
  * service answered.
  *

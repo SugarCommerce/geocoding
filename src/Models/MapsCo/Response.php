@@ -18,8 +18,6 @@ use SugarCommerce\Geocoding\Support\Field;
 use SugarCommerce\Network\Models\Remote\Response as Base;
 
 /**
- * Class Response
- *
  * Maps.co's answer for one place: OpenStreetMap's coordinates, names and
  * address parts, with map links and the size of its bounding box.
  *

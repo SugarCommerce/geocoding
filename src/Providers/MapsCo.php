@@ -21,8 +21,6 @@ use SugarCommerce\Network\Remote\Service;
 use WP_Error;
 
 /**
- * Class MapsCo
- *
  * Maps.co (https://geocode.maps.co): geocoding on OpenStreetMap's data,
  * without a billing account. Less precise than Google on a single building,
  * entirely adequate for a town, a postcode or a delivery radius. It will not

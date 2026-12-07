@@ -21,8 +21,6 @@ use SugarCommerce\Network\Remote\Service;
 use WP_Error;
 
 /**
- * Class AddressValidation
- *
  * Google's Address Validation API
  * (https://developers.google.com/maps/documentation/address-validation):
  * how much of an address it could confirm, what it guessed at, what it

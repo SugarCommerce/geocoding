@@ -16,8 +16,6 @@ use SugarCommerce\Geocoding\Models\Location;
 use WP_Error;
 
 /**
- * Interface Geocoder
- *
  * A service that turns a written address into a place on the map, and a
  * place back into an address. Each answers in its own shape; these two
  * methods bring that down to one Location, so the service behind a store

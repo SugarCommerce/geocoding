@@ -21,8 +21,6 @@ use SugarCommerce\Network\Remote\Service;
 use WP_Error;
 
 /**
- * Class Google
- *
  * Google's Geocoding API (https://developers.google.com/maps/documentation/geocoding):
  * the most precise of the three on a single building, and the one that
  * needs a billing account.

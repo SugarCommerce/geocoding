@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Geocoding\Support;
 
 /**
- * Class Query
- *
  * What a geocoder is asked: an address checked before it is sent, and the
  * URL it is sent in.
  *

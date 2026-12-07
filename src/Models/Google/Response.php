@@ -16,8 +16,6 @@ use SugarCommerce\Geocoding\Support\Field;
 use SugarCommerce\Network\Models\Remote\Response as Base;
 
 /**
- * Class Response
- *
  * Handles and structures the response data from Google Geocoding API.
  *
  * @since 1.0.0

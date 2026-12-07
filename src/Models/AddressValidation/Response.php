@@ -18,8 +18,6 @@ use SugarCommerce\Geocoding\Traits\AddressValidationResponse\Usps;
 use SugarCommerce\Network\Models\Remote\Response as Base;
 
 /**
- * Class Response
- *
  * Google Address Validation's answer: the verdict, the address as Google
  * reads it, its geocode and its metadata. What USPS said is in Usps, the
  * answer judged -- deliverable, shippable, a score -- in Assessment.

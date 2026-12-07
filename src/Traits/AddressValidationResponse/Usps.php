@@ -15,8 +15,6 @@ namespace SugarCommerce\Geocoding\Traits\AddressValidationResponse;
 use SugarCommerce\Geocoding\Support\Field;
 
 /**
- * Trait Usps
- *
  * What USPS CASS said about a US address, when it was asked: the
  * standardised address, the delivery point, the carrier route, and whether
  * the address is vacant, active or a commercial mail receiver.

@@ -15,8 +15,6 @@ namespace SugarCommerce\Geocoding;
 use InvalidArgumentException;
 
 /**
- * Class Distance
- *
  * How far apart two points are, as the crow flies.
  *
  * Right for "within 10 miles", wrong for a delivery estimate: roads are

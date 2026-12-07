@@ -15,8 +15,6 @@ namespace SugarCommerce\Geocoding\Traits\AddressValidationResponse;
 use SugarCommerce\Geocoding\Support\Field;
 
 /**
- * Trait Assessment
- *
  * The answer judged: complete, deliverable, shippable, how confident,
  * what is wrong with it, and a score and rating out of it.
  *

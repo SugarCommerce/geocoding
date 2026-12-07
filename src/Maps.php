@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Geocoding;
 
 /**
- * Class Maps
- *
  * Links that open a point in a map somebody already has: Google, Apple,
  * Bing or OpenStreetMap. Escape them where they are printed.
  *
