@@ -32,12 +32,24 @@ use WP_Error;
  */
 class MapsCo extends Service implements Geocoder {
 
+	/**
+	 * The service's id: part of its cache keys and error codes.
+	 */
 	protected const string ID = 'mapsco';
 
+	/**
+	 * The service's name, for error messages.
+	 */
 	protected const string NAME = 'Maps.co';
 
+	/**
+	 * The family every geocoder's cache keys start with.
+	 */
 	protected const string CACHE_GROUP = 'geocoding';
 
+	/**
+	 * How long an answer is kept, by default: a week. A place does not move.
+	 */
 	protected const int CACHE_TTL = 604800;
 
 	/**
@@ -210,6 +222,7 @@ class MapsCo extends Service implements Geocoder {
 	 * @param Response|WP_Error $response The answer.
 	 *
 	 * @return Location|WP_Error
+	 * @since 1.0.0
 	 */
 	private function location( Response|WP_Error $response ): Location|WP_Error {
 		if ( is_wp_error( $response ) ) {
@@ -243,6 +256,7 @@ class MapsCo extends Service implements Geocoder {
 	 * @param array  $params   The query.
 	 *
 	 * @return array|WP_Error
+	 * @since 1.0.0
 	 */
 	private function answer( string $endpoint, array $params ): array|WP_Error {
 		$params += array(

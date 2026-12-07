@@ -32,13 +32,32 @@ class Response extends Base {
 	use Assessment;
 
 	/**
-	 * Address validation confidence levels
+	 * Confidence: complete, every part confirmed and none inferred.
 	 *
 	 * @var string
 	 */
 	public const string CONFIDENCE_HIGH = 'HIGH';
+
+	/**
+	 * Confidence: complete and nothing unconfirmed, but some parts were
+	 * inferred.
+	 *
+	 * @var string
+	 */
 	public const string CONFIDENCE_MEDIUM = 'MEDIUM';
+
+	/**
+	 * Confidence: nothing unconfirmed, but the address is incomplete.
+	 *
+	 * @var string
+	 */
 	public const string CONFIDENCE_LOW = 'LOW';
+
+	/**
+	 * Confidence: at least one part could not be confirmed.
+	 *
+	 * @var string
+	 */
 	public const string CONFIDENCE_UNCERTAIN = 'UNCERTAIN';
 
 	/**
@@ -49,11 +68,17 @@ class Response extends Base {
 	public const string GRANULARITY_PREMISE = 'PREMISE';
 
 	/**
-	 * USPS confirmation statuses
+	 * USPS's "yes" in a delivery point (DPV) flag.
 	 *
 	 * @var string
 	 */
 	public const string USPS_CONFIRMED = 'Y';
+
+	/**
+	 * USPS's "no" in a delivery point (DPV) flag.
+	 *
+	 * @var string
+	 */
 	public const string USPS_NOT_CONFIRMED = 'N';
 
 	/**
@@ -67,6 +92,7 @@ class Response extends Base {
 	 * Get the response ID
 	 *
 	 * @return string|null The unique identifier for this validation response
+	 * @since 1.0.0
 	 */
 	public function get_response_id(): ?string {
 		return Field::text( $this->at( 'responseId' ) );
@@ -76,6 +102,7 @@ class Response extends Base {
 	 * Get verdict information
 	 *
 	 * @return array|null The complete verdict information from the API
+	 * @since 1.0.0
 	 */
 	public function get_verdict(): ?array {
 		return Field::map( $this->at( 'result', 'verdict' ) );
@@ -85,6 +112,7 @@ class Response extends Base {
 	 * Get input granularity level
 	 *
 	 * @return string|null The granularity level of the input address
+	 * @since 1.0.0
 	 */
 	public function get_input_granularity(): ?string {
 		return Field::text( $this->at( 'result', 'verdict', 'inputGranularity' ) );
@@ -94,6 +122,7 @@ class Response extends Base {
 	 * Get validation granularity level
 	 *
 	 * @return string|null The granularity level of the validation
+	 * @since 1.0.0
 	 */
 	public function get_validation_granularity(): ?string {
 		return Field::text( $this->at( 'result', 'verdict', 'validationGranularity' ) );
@@ -103,6 +132,7 @@ class Response extends Base {
 	 * Get geocode granularity level
 	 *
 	 * @return string|null The granularity level of the geocoding
+	 * @since 1.0.0
 	 */
 	public function get_geocode_granularity(): ?string {
 		return Field::text( $this->at( 'result', 'verdict', 'geocodeGranularity' ) );
@@ -112,6 +142,7 @@ class Response extends Base {
 	 * Check if address is complete
 	 *
 	 * @return bool True if the address is complete, false otherwise
+	 * @since 1.0.0
 	 */
 	public function is_address_complete(): bool {
 		return true === $this->at( 'result', 'verdict', 'addressComplete' );
@@ -121,6 +152,7 @@ class Response extends Base {
 	 * Check if address has unconfirmed components
 	 *
 	 * @return bool True if the address has unconfirmed components
+	 * @since 1.0.0
 	 */
 	public function has_unconfirmed_components(): bool {
 		return true === $this->at( 'result', 'verdict', 'hasUnconfirmedComponents' );
@@ -130,6 +162,7 @@ class Response extends Base {
 	 * Check if address has inferred components
 	 *
 	 * @return bool True if the address has inferred components
+	 * @since 1.0.0
 	 */
 	public function has_inferred_components(): bool {
 		return true === $this->at( 'result', 'verdict', 'hasInferredComponents' );
@@ -139,6 +172,7 @@ class Response extends Base {
 	 * Check if address has replaced components
 	 *
 	 * @return bool True if the address has replaced components
+	 * @since 1.0.0
 	 */
 	public function has_replaced_components(): bool {
 		return true === $this->at( 'result', 'verdict', 'hasReplacedComponents' );
@@ -148,6 +182,7 @@ class Response extends Base {
 	 * Get formatted address
 	 *
 	 * @return string|null The complete formatted address string
+	 * @since 1.0.0
 	 */
 	public function get_formatted_address(): ?string {
 		return Field::text( $this->at( 'result', 'address', 'formattedAddress' ) );
@@ -157,6 +192,7 @@ class Response extends Base {
 	 * Get postal address object
 	 *
 	 * @return array|null The complete postal address data
+	 * @since 1.0.0
 	 */
 	public function get_postal_address(): ?array {
 		return Field::map( $this->at( 'result', 'address', 'postalAddress' ) );
@@ -166,6 +202,7 @@ class Response extends Base {
 	 * Get address lines
 	 *
 	 * @return array The address lines array
+	 * @since 1.0.0
 	 */
 	public function get_address_lines(): array {
 		return self::strings( $this->get_postal_address()['addressLines'] ?? null );
@@ -175,6 +212,7 @@ class Response extends Base {
 	 * Get administrative area (state/province)
 	 *
 	 * @return string|null The administrative area
+	 * @since 1.0.0
 	 */
 	public function get_administrative_area(): ?string {
 		return Field::text( $this->get_postal_address()['administrativeArea'] ?? null );
@@ -184,6 +222,7 @@ class Response extends Base {
 	 * Get region code (country)
 	 *
 	 * @return string|null The region code
+	 * @since 1.0.0
 	 */
 	public function get_region_code(): ?string {
 		return Field::text( $this->get_postal_address()['regionCode'] ?? null );
@@ -193,6 +232,7 @@ class Response extends Base {
 	 * Get locality (city)
 	 *
 	 * @return string|null The locality name
+	 * @since 1.0.0
 	 */
 	public function get_locality(): ?string {
 		return Field::text( $this->get_postal_address()['locality'] ?? null );
@@ -202,6 +242,7 @@ class Response extends Base {
 	 * Get sublocality
 	 *
 	 * @return string|null The sublocality name
+	 * @since 1.0.0
 	 */
 	public function get_sublocality(): ?string {
 		return Field::text( $this->get_postal_address()['sublocality'] ?? null );
@@ -211,6 +252,7 @@ class Response extends Base {
 	 * Get postal code
 	 *
 	 * @return string|null The postal code
+	 * @since 1.0.0
 	 */
 	public function get_postal_code(): ?string {
 		return Field::text( $this->get_postal_address()['postalCode'] ?? null );
@@ -220,6 +262,7 @@ class Response extends Base {
 	 * Get sorting code
 	 *
 	 * @return string|null The sorting code
+	 * @since 1.0.0
 	 */
 	public function get_sorting_code(): ?string {
 		return Field::text( $this->get_postal_address()['sortingCode'] ?? null );
@@ -229,6 +272,7 @@ class Response extends Base {
 	 * Get the primary type/classification of the address
 	 *
 	 * @return string One of 'po_box', 'residential', 'business' or 'unknown'.
+	 * @since 1.0.0
 	 */
 	public function get_address_type(): string {
 		// Check PO Box first as it's most specific
@@ -262,6 +306,7 @@ class Response extends Base {
 	 * Get a human-readable description of the address type
 	 *
 	 * @return string Translated description of the address type
+	 * @since 1.0.0
 	 */
 	public function get_address_type_label(): string {
 		$type = $this->get_address_type();
@@ -284,6 +329,7 @@ class Response extends Base {
 	 * Returns an array containing latitude and longitude
 	 *
 	 * @return array{lat: float|null, lng: float|null} Coordinates array
+	 * @since 1.0.0
 	 */
 	public function get_coordinates(): array {
 		$geocode = $this->get_geocode();
@@ -298,6 +344,7 @@ class Response extends Base {
 	 * Get address components
 	 *
 	 * @return array Array of address components
+	 * @since 1.0.0
 	 */
 	public function get_address_components(): array {
 		return Field::map( $this->at( 'result', 'address', 'addressComponents' ) ) ?? [];
@@ -309,6 +356,7 @@ class Response extends Base {
 	 * @param string $type Component type to retrieve
 	 *
 	 * @return array|null Component data or null if not found
+	 * @since 1.0.0
 	 */
 	public function get_address_component( string $type ): ?array {
 		foreach ( $this->get_address_components() as $component ) {
@@ -324,6 +372,7 @@ class Response extends Base {
 	 * Get missing component types
 	 *
 	 * @return array Array of missing component types
+	 * @since 1.0.0
 	 */
 	public function get_missing_component_types(): array {
 		return self::strings( $this->at( 'result', 'address', 'missingComponentTypes' ) );
@@ -333,6 +382,7 @@ class Response extends Base {
 	 * Get unconfirmed component types
 	 *
 	 * @return array Array of unconfirmed component types
+	 * @since 1.0.0
 	 */
 	public function get_unconfirmed_component_types(): array {
 		return self::strings( $this->at( 'result', 'address', 'unconfirmedComponentTypes' ) );
@@ -342,6 +392,7 @@ class Response extends Base {
 	 * Get unresolved tokens
 	 *
 	 * @return array Array of unresolved tokens
+	 * @since 1.0.0
 	 */
 	public function get_unresolved_tokens(): array {
 		return self::strings( $this->at( 'result', 'address', 'unresolvedTokens' ) );
@@ -351,6 +402,7 @@ class Response extends Base {
 	 * Get geocode data
 	 *
 	 * @return array|null The geocode data including latitude and longitude
+	 * @since 1.0.0
 	 */
 	public function get_geocode(): ?array {
 		$location = Field::map( $this->at( 'result', 'geocode', 'location' ) );
@@ -376,6 +428,7 @@ class Response extends Base {
 	 * Get plus code
 	 *
 	 * @return array|null The plus code data
+	 * @since 1.0.0
 	 */
 	public function get_plus_code(): ?array {
 		return Field::map( $this->at( 'result', 'geocode', 'plusCode' ) );
@@ -385,6 +438,7 @@ class Response extends Base {
 	 * Get viewport bounds
 	 *
 	 * @return array|null The viewport bounds data
+	 * @since 1.0.0
 	 */
 	public function get_viewport(): ?array {
 		return Field::map( $this->at( 'result', 'geocode', 'bounds' ) );
@@ -394,6 +448,7 @@ class Response extends Base {
 	 * Get feature size in meters
 	 *
 	 * @return float|null The feature size in meters
+	 * @since 1.0.0
 	 */
 	public function get_feature_size_meters(): ?float {
 		return Field::float( $this->at( 'result', 'geocode', 'featureSizeMeters' ) );
@@ -403,6 +458,7 @@ class Response extends Base {
 	 * Get place ID
 	 *
 	 * @return string|null The Google Place ID
+	 * @since 1.0.0
 	 */
 	public function get_place_id(): ?string {
 		return Field::text( $this->at( 'result', 'geocode', 'placeId' ) );
@@ -412,6 +468,7 @@ class Response extends Base {
 	 * Get place types
 	 *
 	 * @return array Array of place types
+	 * @since 1.0.0
 	 */
 	public function get_place_types(): array {
 		return self::strings( $this->at( 'result', 'geocode', 'placeTypes' ) );
@@ -421,6 +478,7 @@ class Response extends Base {
 	 * Get address metadata
 	 *
 	 * @return array|null The address metadata
+	 * @since 1.0.0
 	 */
 	public function get_metadata(): ?array {
 		return Field::map( $this->at( 'result', 'metadata' ) );
@@ -430,6 +488,7 @@ class Response extends Base {
 	 * Check if address is a business
 	 *
 	 * @return bool True if the address is a business location
+	 * @since 1.0.0
 	 */
 	public function is_business(): bool {
 		return true === $this->at( 'result', 'metadata', 'business' );
@@ -439,6 +498,7 @@ class Response extends Base {
 	 * Check if address is a PO Box
 	 *
 	 * @return bool True if the address is a PO Box
+	 * @since 1.0.0
 	 */
 	public function is_po_box(): bool {
 		return true === $this->at( 'result', 'metadata', 'poBox' );
@@ -448,6 +508,7 @@ class Response extends Base {
 	 * Check if address is residential
 	 *
 	 * @return bool True if the address is residential
+	 * @since 1.0.0
 	 */
 	public function is_residential(): bool {
 		return true === $this->at( 'result', 'metadata', 'residential' );
@@ -457,6 +518,7 @@ class Response extends Base {
 	 * Get English Latin Address (if requested)
 	 *
 	 * @return array|null The address in English Latin format
+	 * @since 1.0.0
 	 */
 	public function get_english_latin_address(): ?array {
 		return Field::map( $this->at( 'result', 'englishLatinAddress' ) );
@@ -491,6 +553,7 @@ class Response extends Base {
 	 * @param mixed $value The field.
 	 *
 	 * @return string[]
+	 * @since 1.0.0
 	 */
 	private static function strings( mixed $value ): array {
 		return array_values( array_filter( Field::map( $value ) ?? [], 'is_string' ) );

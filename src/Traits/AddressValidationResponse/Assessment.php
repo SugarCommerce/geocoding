@@ -38,6 +38,7 @@ trait Assessment {
 	 *     sublocality: string|null,
 	 *     formatted_address: string|null
 	 * } Structured address components
+	 * @since 1.0.0
 	 */
 	public function get_standardized_address(): array {
 		return [
@@ -61,6 +62,7 @@ trait Assessment {
 	 *     confidence_level: string,
 	 *     issues: array<string>
 	 * } Validation details including validity status, confidence level, and any issues
+	 * @since 1.0.0
 	 */
 	public function check_validity(): array {
 		// Use cache if available
@@ -84,6 +86,7 @@ trait Assessment {
 	 * Determine the confidence level of the address validation
 	 *
 	 * @return string Confidence level (HIGH, MEDIUM, LOW, or UNCERTAIN)
+	 * @since 1.0.0
 	 */
 	private function determine_confidence_level(): string {
 		if ( $this->is_address_complete() && ! $this->has_unconfirmed_components() && ! $this->has_inferred_components() ) {
@@ -101,6 +104,7 @@ trait Assessment {
 	 * Get a list of validity issues with the address
 	 *
 	 * @return array<string> List of validation issues
+	 * @since 1.0.0
 	 */
 	private function get_validity_issues(): array {
 		$issues = [];
@@ -142,6 +146,7 @@ trait Assessment {
 	 * Check if the address is from the United States
 	 *
 	 * @return bool True if US address
+	 * @since 1.0.0
 	 */
 	public function is_us_address(): bool {
 		return $this->get_region_code() === 'US';
@@ -151,6 +156,7 @@ trait Assessment {
 	 * Check if the address is fully validated
 	 *
 	 * @return bool True if fully validated
+	 * @since 1.0.0
 	 */
 	public function is_fully_validated(): bool {
 		return $this->is_address_complete() &&
@@ -163,6 +169,7 @@ trait Assessment {
 	 * Check if the address has high confidence validation
 	 *
 	 * @return bool True if high confidence
+	 * @since 1.0.0
 	 */
 	public function is_high_confidence(): bool {
 		return $this->determine_confidence_level() === self::CONFIDENCE_HIGH;
@@ -172,6 +179,7 @@ trait Assessment {
 	 * Check if the address has minimal valid components
 	 *
 	 * @return bool True if has minimal components
+	 * @since 1.0.0
 	 */
 	public function has_minimal_components(): bool {
 		return $this->get_postal_code() !== null &&
@@ -183,6 +191,7 @@ trait Assessment {
 	 * Check if the address is an exact match
 	 *
 	 * @return bool True if exact match
+	 * @since 1.0.0
 	 */
 	public function is_exact_match(): bool {
 		return ! $this->has_inferred_components() &&
@@ -193,6 +202,7 @@ trait Assessment {
 	 * Check if the address is a minimal valid address
 	 *
 	 * @return bool True if minimally valid
+	 * @since 1.0.0
 	 */
 	public function is_minimal_valid(): bool {
 		return $this->get_formatted_address() !== null &&
@@ -203,6 +213,7 @@ trait Assessment {
 	 * Check if the address is deliverable
 	 *
 	 * @return bool True if deliverable
+	 * @since 1.0.0
 	 */
 	public function is_deliverable(): bool {
 		// If we have USPS data
@@ -220,6 +231,7 @@ trait Assessment {
 	 * Check if the address has precise coordinates
 	 *
 	 * @return bool True if precisely located
+	 * @since 1.0.0
 	 */
 	public function is_precisely_located(): bool {
 		return $this->get_geocode() !== null &&
@@ -230,6 +242,7 @@ trait Assessment {
 	 * Check if the address is standardized
 	 *
 	 * @return bool True if standardized
+	 * @since 1.0.0
 	 */
 	public function is_standardized(): bool {
 		$standardized = $this->get_standardized_address();
@@ -243,6 +256,7 @@ trait Assessment {
 	 * Check if the address is a valid shipping destination
 	 *
 	 * @return bool True if shippable
+	 * @since 1.0.0
 	 */
 	public function is_shippable(): bool {
 		// If we have USPS data
@@ -261,6 +275,7 @@ trait Assessment {
 	 * Check if the address needs verification
 	 *
 	 * @return bool True if verification needed
+	 * @since 1.0.0
 	 */
 	public function is_verification_needed(): bool {
 		return $this->has_unconfirmed_components() ||
@@ -285,6 +300,7 @@ trait Assessment {
 	 * - USPS validation (if applicable): 5 points
 	 *
 	 * @return int Score from 0 to 100
+	 * @since 1.0.0
 	 */
 	public function get_score(): int {
 		$score = 0;
@@ -336,6 +352,7 @@ trait Assessment {
 	 * Get a descriptive rating based on the validation score
 	 *
 	 * @return string Rating description
+	 * @since 1.0.0
 	 */
 	public function get_rating(): string {
 		$score = $this->get_score();

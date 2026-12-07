@@ -31,6 +31,7 @@ class Response extends Base {
 	 * Get the latitude coordinate
 	 *
 	 * @return float|null
+	 * @since 1.0.0
 	 */
 	public function get_latitude(): ?float {
 		return Field::float( $this->data['lat'] ?? null );
@@ -40,6 +41,7 @@ class Response extends Base {
 	 * Get the longitude coordinate
 	 *
 	 * @return float|null
+	 * @since 1.0.0
 	 */
 	public function get_longitude(): ?float {
 		return Field::float( $this->data['lon'] ?? null );
@@ -49,6 +51,7 @@ class Response extends Base {
 	 * Get coordinates as an array
 	 *
 	 * @return array|null Returns array with latitude and longitude or null if not available
+	 * @since 1.0.0
 	 */
 	public function get_coordinates(): ?array {
 		$lat = $this->get_latitude();
@@ -68,6 +71,7 @@ class Response extends Base {
 	 * Get Google Maps URL for the coordinates
 	 *
 	 * @return string|null URL to view location on Google Maps
+	 * @since 1.0.0
 	 */
 	public function get_google_maps_url(): ?string {
 		$coordinates = $this->get_coordinates();
@@ -79,6 +83,7 @@ class Response extends Base {
 	 * Get Apple Maps URL for the coordinates
 	 *
 	 * @return string|null URL to view location on Apple Maps
+	 * @since 1.0.0
 	 */
 	public function get_apple_maps_url(): ?string {
 		$coordinates = $this->get_coordinates();
@@ -90,6 +95,7 @@ class Response extends Base {
 	 * Get Bing Maps URL for the coordinates
 	 *
 	 * @return string|null URL to view location on Bing Maps
+	 * @since 1.0.0
 	 */
 	public function get_bing_maps_url(): ?string {
 		$coordinates = $this->get_coordinates();
@@ -101,6 +107,7 @@ class Response extends Base {
 	 * Get OpenStreetMap URL for the coordinates
 	 *
 	 * @return string|null URL to view location on OpenStreetMap
+	 * @since 1.0.0
 	 */
 	public function get_openstreetmap_url(): ?string {
 		$coordinates = $this->get_coordinates();
@@ -112,6 +119,7 @@ class Response extends Base {
 	 * Get all map URLs for the coordinates
 	 *
 	 * @return array Array of map service URLs
+	 * @since 1.0.0
 	 */
 	public function get_map_urls(): array {
 		return [
@@ -126,6 +134,7 @@ class Response extends Base {
 	 * Get the formatted display name
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_display_name(): ?string {
 		return Field::text( $this->data['display_name'] ?? null );
@@ -135,6 +144,7 @@ class Response extends Base {
 	 * Get the place ID from OpenStreetMap
 	 *
 	 * @return int|null
+	 * @since 1.0.0
 	 */
 	public function get_place_id(): ?int {
 		return Field::int( $this->data['place_id'] ?? null );
@@ -144,6 +154,7 @@ class Response extends Base {
 	 * Get the OSM type (node, way, relation)
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_osm_type(): ?string {
 		return Field::text( $this->data['osm_type'] ?? null );
@@ -153,6 +164,7 @@ class Response extends Base {
 	 * Get the OSM ID
 	 *
 	 * @return int|null
+	 * @since 1.0.0
 	 */
 	public function get_osm_id(): ?int {
 		return Field::int( $this->data['osm_id'] ?? null );
@@ -162,6 +174,7 @@ class Response extends Base {
 	 * Get the location class (e.g., office, building, tourism)
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_class(): ?string {
 		return Field::text( $this->data['class'] ?? null );
@@ -171,6 +184,7 @@ class Response extends Base {
 	 * Get the location type (e.g., government, yes, information)
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_type(): ?string {
 		return Field::text( $this->data['type'] ?? null );
@@ -180,6 +194,7 @@ class Response extends Base {
 	 * Get the location importance ranking
 	 *
 	 * @return float|null
+	 * @since 1.0.0
 	 */
 	public function get_importance(): ?float {
 		return Field::float( $this->data['importance'] ?? null );
@@ -189,6 +204,7 @@ class Response extends Base {
 	 * Get the license information
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_license(): ?string {
 		return Field::text( $this->data['licence'] ?? null );
@@ -198,6 +214,7 @@ class Response extends Base {
 	 * Get the bounding box coordinates
 	 *
 	 * @return array|null Array with min/max lat/lon values or null
+	 * @since 1.0.0
 	 */
 	public function get_bounding_box(): ?array {
 		$box    = Field::map( $this->data['boundingbox'] ?? null ) ?? [];
@@ -219,6 +236,7 @@ class Response extends Base {
 	 * Check if the location has a bounding box
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function has_bounding_box(): bool {
 		return null !== $this->get_bounding_box();
@@ -232,6 +250,8 @@ class Response extends Base {
 	 *
 	 * @return array|null Width and height in specified unit, or null if bounding box not available
 	 * @throws \InvalidArgumentException If invalid unit specified
+	 *
+	 * @since 1.0.0
 	 */
 	public function get_bounding_box_dimensions( string $unit = 'km' ): ?array {
 		$box = $this->get_bounding_box();
@@ -262,6 +282,8 @@ class Response extends Base {
 	 *
 	 * @return array|null Radius in specified unit and unit type, or null if bounding box not available
 	 * @throws \InvalidArgumentException If invalid unit specified
+	 *
+	 * @since 1.0.0
 	 */
 	public function get_bounding_box_radius( string $unit = 'km' ): ?array {
 		$box = $this->get_bounding_box();
@@ -296,6 +318,7 @@ class Response extends Base {
 	 * Get all available distance units
 	 *
 	 * @return array Array of supported distance units
+	 * @since 1.0.0
 	 */
 	public function get_available_distance_units(): array {
 		return Distance::units();
@@ -305,6 +328,7 @@ class Response extends Base {
 	 * Get all address components
 	 *
 	 * @return array|null
+	 * @since 1.0.0
 	 */
 	public function get_address(): ?array {
 		$address = Field::map( $this->data['address'] ?? null );
@@ -355,6 +379,7 @@ class Response extends Base {
 	 * @param string $component Component name (e.g., 'city', 'country', 'postcode')
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_address_component( string $component ): ?string {
 		return Field::text( $this->get_address()[ $component ] ?? null );
@@ -364,6 +389,7 @@ class Response extends Base {
 	 * Get the house number
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_house_number(): ?string {
 		return $this->get_address_component( 'house_number' );
@@ -373,6 +399,7 @@ class Response extends Base {
 	 * Get the street name
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_street(): ?string {
 		return $this->get_address_component( 'road' );
@@ -382,6 +409,7 @@ class Response extends Base {
 	 * Get the city/town name
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_city(): ?string {
 		return $this->get_address_component( 'city' );
@@ -391,6 +419,7 @@ class Response extends Base {
 	 * Get the state/province name
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_state(): ?string {
 		return $this->get_address_component( 'state' );
@@ -400,6 +429,7 @@ class Response extends Base {
 	 * Get the postal/zip code
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_postcode(): ?string {
 		return $this->get_address_component( 'postcode' );
@@ -409,6 +439,7 @@ class Response extends Base {
 	 * Get the country name
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_country(): ?string {
 		return $this->get_address_component( 'country' );
@@ -418,6 +449,7 @@ class Response extends Base {
 	 * Get the country code (ISO 3166-1 alpha-2)
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_country_code(): ?string {
 		$code = $this->get_address_component( 'country_code' );
@@ -429,6 +461,7 @@ class Response extends Base {
 	 * Get the borough/district name
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_borough(): ?string {
 		return $this->get_address_component( 'borough' );

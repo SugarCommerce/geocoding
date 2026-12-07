@@ -130,6 +130,7 @@ final class Distance {
 	 * @param string $unit The unit.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private static function known( string $unit ): bool {
 		return isset( self::UNITS[ strtolower( $unit ) ] );
@@ -141,6 +142,7 @@ final class Distance {
 	 * @param array $point The point.
 	 *
 	 * @return array{float, float}|null
+	 * @since 1.0.0
 	 */
 	private static function coordinates( array $point ): ?array {
 		$lat = $point['lat'] ?? $point['latitude'] ?? null;

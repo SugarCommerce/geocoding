@@ -31,10 +31,19 @@ use WP_Error;
  */
 class Google extends Service implements Geocoder {
 
+	/**
+	 * The service's id: part of its cache keys and error codes.
+	 */
 	protected const string ID = 'google';
 
+	/**
+	 * The service's name, for error messages.
+	 */
 	protected const string NAME = 'Google Geocoding';
 
+	/**
+	 * The family every geocoder's cache keys start with.
+	 */
 	protected const string CACHE_GROUP = 'geocoding';
 
 	/**
@@ -126,6 +135,7 @@ class Google extends Service implements Geocoder {
 	 * @param Response|WP_Error $response The answer.
 	 *
 	 * @return Location|WP_Error
+	 * @since 1.0.0
 	 */
 	private function location( Response|WP_Error $response ): Location|WP_Error {
 		if ( is_wp_error( $response ) ) {
@@ -164,6 +174,7 @@ class Google extends Service implements Geocoder {
 	 * @param array  $params     The query.
 	 *
 	 * @return Response|WP_Error
+	 * @since 1.0.0
 	 */
 	private function ask( string $identifier, array $params ): Response|WP_Error {
 		$extra = array_diff_key( $params, array_flip( array( 'address', 'latlng' ) ) );

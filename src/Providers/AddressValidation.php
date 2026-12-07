@@ -36,10 +36,19 @@ use WP_Error;
  */
 class AddressValidation extends Service implements Geocoder {
 
+	/**
+	 * The service's id: part of its cache keys and error codes.
+	 */
 	protected const string ID = 'address_validation';
 
+	/**
+	 * The service's name, for error messages.
+	 */
 	protected const string NAME = 'Google Address Validation';
 
+	/**
+	 * The family every geocoder's cache keys start with.
+	 */
 	protected const string CACHE_GROUP = 'geocoding';
 
 	/**
@@ -337,6 +346,7 @@ class AddressValidation extends Service implements Geocoder {
 	 * @param string|array $address One line, or a postal address.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	private static function postal_address( string|array $address ): array {
 		if ( is_string( $address ) ) {

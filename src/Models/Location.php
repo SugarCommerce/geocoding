@@ -344,6 +344,7 @@ final class Location {
 	 * @param int   $limit The largest it can be either side of zero.
 	 *
 	 * @return float|null
+	 * @since 1.0.0
 	 */
 	private static function coordinate( mixed $value, int $limit ): ?float {
 		if ( ! is_numeric( $value ) ) {

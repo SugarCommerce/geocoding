@@ -105,6 +105,7 @@ final class Maps {
 	 * @param string $glue      What goes between.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function pair( float $latitude, float $longitude, string $glue ): string {
 		return self::number( $latitude ) . $glue . self::number( $longitude );
@@ -116,6 +117,7 @@ final class Maps {
 	 * @param float $value The coordinate.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function number( float $value ): string {
 		return rtrim( rtrim( sprintf( '%.7F', $value ), '0' ), '.' );
