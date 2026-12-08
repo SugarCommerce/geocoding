@@ -203,7 +203,7 @@ Escape a link where it is printed.
 ## Requirements
 
 * PHP 8.3 or later
-* WordPress 7.1 or later
+* WordPress 7.2 or later
 * sugarcommerce/network (and through it sugarcommerce/plugin)
 * A key for the service you use
 
